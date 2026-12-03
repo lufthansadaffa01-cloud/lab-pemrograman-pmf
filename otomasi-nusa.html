@@ -21,9 +21,10 @@
         <span class="font-bold text-lg tracking-tight">Otomasi<span class="text-emerald-600">Nusa</span> <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full ml-1">SaaS v1.0</span></span>
       </div>
       <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#why-diff" class="hover:text-emerald-600 transition">Kenapa Berbeda</a>
         <a href="#saas-app" class="hover:text-emerald-600 transition">Aplikasi SaaS Live</a>
         <a href="#pricing" class="hover:text-emerald-600 transition">Paket Langganan</a>
-        <a href="#webhook-guide" class="hover:text-emerald-600 transition">Integrasi Google Sheets</a>
+        <a href="#webhook-guide" class="hover:text-emerald-600 transition">Integrasi Sheets</a>
       </div>
       <div class="flex items-center gap-2">
         <span id="nav-plan-badge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full">Paket: Starter (Trial)</span>
@@ -43,6 +44,82 @@
       Tidak perlu coding atau sewa admin 24 jam. Daftar toko UMKM kamu di bawah, atur kata kunci balasan otomatis, dan uji langsung sistem SaaS kami secara <em>real-time</em>.
     </p>
   </header>
+
+  <!-- Differentiator: Interactive ROI Calculator + Side-by-Side Comparison -->
+  <section id="why-diff" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Fitur Pembeda Utama • Kalkulator Dampak Nyata</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">Hitung Potensi Omzet Terselamatkan & Waktu Admin Terhemat</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Geser atau ubah volume chat harian & nilai rata-rata transaksi untuk melihat perbandingan langsung sebelum dan sesudah memakai OtomasiNusa.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 bg-slate-50 border border-slate-200 p-3.5 rounded-xl">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase">Chat Masuk / Hari</label>
+            <input id="roi-chats" type="number" value="40" min="5" max="1000" oninput="calcROI()" class="w-24 mt-1 text-sm font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase">Rata-rata Order (Rp)</label>
+            <input id="roi-aov" type="number" value="45000" min="5000" step="5000" oninput="calcROI()" class="w-32 mt-1 text-sm font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Differentiator Metric Cards -->
+      <div class="grid md:grid-cols-3 gap-4 mb-6">
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+          <p class="text-xs font-bold text-emerald-800 uppercase">Estimasi Order Terselamatkan / Bulan</p>
+          <p id="roi-saved-rev" class="text-2xl font-extrabold text-emerald-900 mt-1">Rp0</p>
+          <p class="text-[11px] text-emerald-700 mt-1">Dari menekan keterlambatan balas chat luar jam kerja & antrean puncak.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+          <p class="text-xs font-bold text-blue-800 uppercase">Waktu Rekap & Balas Berulang Hemat</p>
+          <p id="roi-hours-saved" class="text-2xl font-extrabold text-blue-900 mt-1">0 jam / bln</p>
+          <p class="text-[11px] text-blue-700 mt-1">Otomatisasi keyword + pencatatan langsung ke Google Sheets.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900 text-white">
+          <p class="text-xs font-bold text-emerald-400 uppercase">Estimasi ROI vs Paket Growth (Rp249rb)</p>
+          <p id="roi-multiple" class="text-2xl font-extrabold mt-1">0x lipat</p>
+          <p class="text-[11px] text-slate-300 mt-1">Sinkron otomatis dengan <span id="roi-live-orders" class="font-bold text-white">0</span> order di tabel rekap bawah.</p>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Comparison: Manual WA vs Tool Chat Generik vs OtomasiNusa -->
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-xs uppercase text-slate-700">
+              <th class="py-3 px-4">Aspek Operasional</th>
+              <th class="py-3 px-4">Balas Manual WA + Catat Manual</th>
+              <th class="py-3 px-4">Bot Chat Generik / Broadcast</th>
+              <th class="py-3 px-4 bg-emerald-50 text-emerald-950 font-extrabold">OtomasiNusa SaaS</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <tr>
+              <td class="py-3 px-4 font-bold text-slate-800">Kecepatan Respons</td>
+              <td class="py-3 px-4 text-slate-600">15 menit – beberapa jam (tergantung admin)</td>
+              <td class="py-3 px-4 text-slate-600"><5 detik (hanya balasan teks statis)</td>
+              <td class="py-3 px-4 bg-emerald-50/40 font-semibold text-emerald-900"><3 detik + parsing format ORDER otomatis</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-bold text-slate-800">Rekap Data Pesanan</td>
+              <td class="py-3 px-4 text-slate-600">Salin-tempel manual ke Excel/catatan (rawan typo)</td>
+              <td class="py-3 px-4 text-slate-600">Sering terpisah dari log pesanan terstruktur</td>
+              <td class="py-3 px-4 bg-emerald-50/40 font-semibold text-emerald-900">Langsung masuk ke Google Sheets + ekspor CSV</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-bold text-slate-800">Kemudahan Setup UMKM</td>
+              <td class="py-3 px-4 text-slate-600">Mudah, tapi makin kewalahan saat order naik</td>
+              <td class="py-3 px-4 text-slate-600">Butuh konfigurasi flow/node yang kompleks</td>
+              <td class="py-3 px-4 bg-emerald-50/40 font-semibold text-emerald-900">Atur keyword + webhook Google Sheets dalam hitungan menit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <!-- Interactive SaaS Workspace -->
   <main id="saas-app" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-10">
@@ -264,7 +341,23 @@
       }
       renderRules();
       renderOrders();
+      calcROI();
       appendBotBubble(`Selamat datang di layanan otomatis *${bizName}*! Ketik "harga", "lokasi", atau kirim format:\nORDER Nama | Pesanan | RpNominal`);
+    }
+
+    function calcROI() {
+      const chatsPerDay = Math.max(1, parseInt(document.getElementById('roi-chats').value || '40', 10));
+      const aov = Math.max(1000, parseInt(document.getElementById('roi-aov').value || '45000', 10));
+      // Conservative SaaS model: ~12% of daily chats convert when instant auto-reply prevents drop-off
+      const savedOrdersPerMonth = Math.round(chatsPerDay * 0.12 * 30);
+      const savedRevenuePerMonth = savedOrdersPerMonth * aov;
+      const hoursSavedPerMonth = Math.round(((chatsPerDay * 1.5) + (orders.length * 4)) * 30 / 60);
+      const roiMultiple = (savedRevenuePerMonth / 249000).toFixed(1);
+
+      document.getElementById('roi-saved-rev').textContent = 'Rp' + savedRevenuePerMonth.toLocaleString('id-ID');
+      document.getElementById('roi-hours-saved').textContent = hoursSavedPerMonth + ' jam / bln';
+      document.getElementById('roi-multiple').textContent = roiMultiple + 'x lipat';
+      document.getElementById('roi-live-orders').textContent = orders.length;
     }
 
     function saveWorkspace() {
@@ -368,6 +461,7 @@
           orders.unshift(newOrder);
           localStorage.setItem('on_orders', JSON.stringify(orders));
           renderOrders();
+          calcROI();
 
           if (webhookUrl) {
             try {
@@ -432,6 +526,7 @@
       orders = [...defaultOrders];
       renderRules();
       renderOrders();
+      calcROI();
       alert('Data demo SaaS berhasil di-reset.');
     }
 
