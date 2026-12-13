@@ -199,12 +199,14 @@
   </script>
 
 
+
 <!-- NEO-BRUTALIST TRAKTIR KOPI QRIS WIDGET -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <div id="traktir-kopi" class="fixed bottom-4 right-4 z-50 flex flex-col items-end">
   <div id="traktir-panel" class="hidden mb-3 w-80 sm:w-96 bg-[#f4f6ff] border-[3px] border-[#0f172a] rounded-none p-5 shadow-[7px_7px_0px_0px_#1d4ed8] space-y-4 text-left">
     <div class="flex items-start justify-between gap-2 border-b-[3px] border-dashed border-[#0f172a] pb-3">
       <div>
-        <span class="inline-block bg-[#06b6d4] text-[#0f172a] text-[10px] font-black uppercase px-2 py-0.5 border-2 border-[#0f172a]">QRIS PASS</span>
+        <span class="inline-block bg-[#06b6d4] text-[#0f172a] text-[10px] font-black uppercase px-2 py-0.5 border-2 border-[#0f172a]">QRIS DINAMIS</span>
         <h2 class="text-xl font-black text-[#0f172a] mt-1 tracking-tight">TRAKTIR KOPI</h2>
       </div>
       <button type="button" onclick="toggleTraktirPanel()" class="bg-[#e11d48] hover:bg-[#0f172a] text-white font-black text-xs px-2.5 py-1 border-2 border-[#0f172a] transition">TUTUP</button>
@@ -229,12 +231,12 @@
       </div>
     </div>
 
-    <button type="button" onclick="openTraktirQRIS()" class="w-full bg-[#1d4ed8] hover:bg-[#e11d48] text-white font-black text-xs sm:text-sm uppercase tracking-wider py-3 px-4 border-[3px] border-[#0f172a] shadow-[5px_5px_0px_0px_#0f172a] transition">
+    <button id="traktir-submit-btn" type="button" onclick="openTraktirQRIS()" class="w-full bg-[#1d4ed8] hover:bg-[#e11d48] text-white font-black text-xs sm:text-sm uppercase tracking-wider py-3 px-4 border-[3px] border-[#0f172a] shadow-[5px_5px_0px_0px_#0f172a] transition">
       BUKA QRIS (<span id="traktir-preview-amount">Rp25.000</span>)
     </button>
 
     <p class="text-[11px] font-medium text-[#475569] leading-snug">
-      Sukarela & non-refundable. Sambungkan ke endpoint payment gateway / QRIS dinamis aktif untuk pemindaian pembayaran asli.
+      Pembayaran diproses otomatis lewat SumoPod QRIS. Sukarela & tidak dapat dikembalikan.
     </p>
   </div>
 
@@ -254,17 +256,17 @@
 <div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4">
   <div class="bg-[#f4f6ff] border-[3px] border-[#0f172a] rounded-none max-w-sm w-full p-6 shadow-[9px_9px_0px_0px_#06b6d4] space-y-4">
     <div class="flex items-center justify-between border-b-[3px] border-[#0f172a] pb-3">
-      <span class="font-black text-sm uppercase tracking-tight text-[#0f172a]">QRIS TRAKTIR KOPI</span>
+      <span class="font-black text-sm uppercase tracking-tight text-[#0f172a]">QRIS SUMOPOD</span>
       <button type="button" onclick="closeTraktirQRIS()" class="bg-[#e11d48] text-white font-black text-xs px-2.5 py-1 border-2 border-[#0f172a]">TUTUP</button>
     </div>
-    <div class="bg-white border-2 border-[#0f172a] p-4 text-center space-y-2">
-      <div class="inline-block bg-[#1d4ed8] text-white text-[10px] font-black uppercase px-2.5 py-0.5 border border-[#0f172a]">QRIS</div>
+    <div class="bg-white border-2 border-[#0f172a] p-4 text-center space-y-2.5">
+      <div class="inline-block bg-[#1d4ed8] text-white text-[10px] font-black uppercase px-2.5 py-0.5 border border-[#0f172a]">QRIS DINAMIS • SUMOPOD</div>
       <p id="qris-modal-nominal" class="text-2xl font-black text-[#0f172a]">Rp25.000</p>
-      <div id="qris-pattern" class="w-40 h-40 mx-auto border-2 border-[#0f172a] bg-white p-2 grid grid-cols-7 gap-0.5"></div>
-      <p id="qris-ref-code" class="text-[11px] font-mono font-bold text-[#334155]"></p>
+      <div id="qris-render-box" class="w-48 h-48 mx-auto border-2 border-[#0f172a] bg-white p-2 flex items-center justify-center"></div>
+      <p id="qris-ref-code" class="text-[11px] font-mono font-bold text-[#334155] break-all"></p>
     </div>
-    <p class="text-xs font-medium text-[#334155] text-center">
-      Hubungkan ke endpoint QRIS dinamis / payment gateway aktif agar dapat dipindai aplikasi bank atau e-wallet.
+    <p id="qris-modal-note" class="text-xs font-medium text-[#334155] text-center">
+      Scan menggunakan aplikasi m-Banking atau e-Wallet apa pun yang mendukung QRIS.
     </p>
   </div>
 </div>
@@ -288,25 +290,56 @@
     document.getElementById("traktir-preview-amount").textContent = formatIDR(selectedTraktirAmount);
     document.querySelectorAll(".traktir-preset").forEach(btn => { btn.classList.remove("bg-[#06b6d4]"); btn.classList.add("bg-white"); });
   }
-  function renderQRISMatrix(seed) {
-    const grid = document.getElementById("qris-pattern");
-    grid.innerHTML = "";
-    let state = seed || 25000;
-    for (let i = 0; i < 49; i++) {
-      state = (state * 9301 + 49297) % 233280;
-      const cell = document.createElement("div");
-      cell.className = (state / 233280) > 0.48 ? "bg-[#0f172a] w-full h-full" : "bg-white w-full h-full";
-      grid.appendChild(cell);
-    }
-  }
-  function openTraktirQRIS() {
+  async function openTraktirQRIS() {
     const amount = parseInt(document.getElementById("traktir-custom-input").value || selectedTraktirAmount || "0", 10);
     if (!amount || amount < 1000) { alert("Masukkan nominal traktiran minimal Rp1.000."); return; }
-    document.getElementById("qris-modal-nominal").textContent = formatIDR(amount);
-    document.getElementById("qris-ref-code").textContent = "REF-" + amount + "-" + Date.now().toString().slice(-5);
-    renderQRISMatrix(amount);
-    const modal = document.getElementById("qris-modal");
-    modal.classList.remove("hidden"); modal.classList.add("flex");
+
+    const btn = document.getElementById("traktir-submit-btn");
+    const origText = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "MEMBUAT QRIS SUMOPOD...";
+
+    try {
+      const res = await fetch("/api/traktir", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Gagal membuat QRIS SumoPod");
+
+      document.getElementById("qris-modal-nominal").textContent = formatIDR(amount);
+      document.getElementById("qris-ref-code").textContent = "REF: " + (data.reference_id || "-");
+
+      const box = document.getElementById("qris-render-box");
+      box.innerHTML = "";
+      if (data.qr_image_url) {
+        const img = document.createElement("img");
+        img.src = data.qr_image_url;
+        img.alt = "QRIS SumoPod";
+        img.className = "w-full h-full object-contain";
+        box.appendChild(img);
+      } else if (data.qr_string && window.QRCode) {
+        new QRCode(box, {
+          text: data.qr_string,
+          width: 172,
+          height: 172,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        throw new Error("Respons SumoPod tidak menyertakan qr_string atau qr_image_url.");
+      }
+
+      const modal = document.getElementById("qris-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    } catch (err) {
+      alert("Gagal memuat QRIS SumoPod: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = origText;
+    }
   }
   function closeTraktirQRIS() {
     const modal = document.getElementById("qris-modal");
