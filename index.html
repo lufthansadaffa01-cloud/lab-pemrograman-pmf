@@ -198,69 +198,72 @@
     render();
   </script>
 
+
 <!-- NEO-BRUTALIST TRAKTIR KOPI QRIS WIDGET -->
 <div id="traktir-kopi" class="fixed bottom-4 right-4 z-50 flex flex-col items-end">
-  <div id="traktir-panel" class="hidden mb-3 w-80 sm:w-96 bg-[#fbf9f2] border-[3px] border-black rounded-2xl p-5 shadow-[8px_8px_0px_0px_#000] space-y-4 text-left">
-    <div class="flex items-start justify-between gap-2 border-b-2 border-black pb-2.5">
+  <div id="traktir-panel" class="hidden mb-3 w-80 sm:w-96 bg-[#f4f6ff] border-[3px] border-[#0f172a] rounded-none p-5 shadow-[7px_7px_0px_0px_#1d4ed8] space-y-4 text-left">
+    <div class="flex items-start justify-between gap-2 border-b-[3px] border-dashed border-[#0f172a] pb-3">
       <div>
-        <span class="inline-block bg-[#2563eb] text-white text-[10px] font-black uppercase px-2 py-0.5 border border-black rounded">QRIS</span>
-        <h2 class="text-xl font-black text-black mt-1">TRAKTIR KOPI</h2>
+        <span class="inline-block bg-[#06b6d4] text-[#0f172a] text-[10px] font-black uppercase px-2 py-0.5 border-2 border-[#0f172a]">QRIS PASS</span>
+        <h2 class="text-xl font-black text-[#0f172a] mt-1 tracking-tight">TRAKTIR KOPI</h2>
       </div>
-      <button type="button" onclick="toggleTraktirPanel()" class="bg-white hover:bg-[#d93829] hover:text-white text-black font-black text-xs px-2.5 py-1 border-2 border-black rounded-md transition">TUTUP</button>
+      <button type="button" onclick="toggleTraktirPanel()" class="bg-[#e11d48] hover:bg-[#0f172a] text-white font-black text-xs px-2.5 py-1 border-2 border-[#0f172a] transition">TUTUP</button>
     </div>
 
-    <p class="text-xs font-medium text-neutral-800">
-      Dukungan sukarela untuk membantu biaya server dan pengembangan eksperimen. Minimal Rp1.000.
+    <p class="text-xs font-semibold text-[#1e293b]">
+      Dukungan sukarela untuk server & eksperimen. Minimal Rp1.000.
     </p>
 
     <div class="grid grid-cols-2 gap-2">
-      <button type="button" onclick="selectTraktirAmount(10000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-xs py-2.5 px-3 border-2 border-black rounded-lg shadow-[3px_3px_0px_0px_#000] transition">Rp10.000</button>
-      <button type="button" onclick="selectTraktirAmount(25000, this)" class="traktir-preset bg-[#e8b923] text-black font-extrabold text-xs py-2.5 px-3 border-2 border-black rounded-lg shadow-[3px_3px_0px_0px_#000] transition">Rp25.000</button>
-      <button type="button" onclick="selectTraktirAmount(50000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-xs py-2.5 px-3 border-2 border-black rounded-lg shadow-[3px_3px_0px_0px_#000] transition">Rp50.000</button>
-      <button type="button" onclick="selectTraktirAmount(100000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-xs py-2.5 px-3 border-2 border-black rounded-lg shadow-[3px_3px_0px_0px_#000] transition">Rp100.000</button>
+      <button type="button" onclick="selectTraktirAmount(10000, this)" class="traktir-preset bg-white hover:bg-[#06b6d4] text-[#0f172a] font-black text-xs py-2.5 px-3 border-2 border-[#0f172a] shadow-[3px_3px_0px_0px_#0f172a] transition">Rp10.000</button>
+      <button type="button" onclick="selectTraktirAmount(25000, this)" class="traktir-preset bg-[#06b6d4] text-[#0f172a] font-black text-xs py-2.5 px-3 border-2 border-[#0f172a] shadow-[3px_3px_0px_0px_#0f172a] transition">Rp25.000</button>
+      <button type="button" onclick="selectTraktirAmount(50000, this)" class="traktir-preset bg-white hover:bg-[#06b6d4] text-[#0f172a] font-black text-xs py-2.5 px-3 border-2 border-[#0f172a] shadow-[3px_3px_0px_0px_#0f172a] transition">Rp50.000</button>
+      <button type="button" onclick="selectTraktirAmount(100000, this)" class="traktir-preset bg-white hover:bg-[#06b6d4] text-[#0f172a] font-black text-xs py-2.5 px-3 border-2 border-[#0f172a] shadow-[3px_3px_0px_0px_#0f172a] transition">Rp100.000</button>
     </div>
 
     <div>
-      <label for="traktir-custom-input" class="block text-[11px] font-extrabold uppercase text-black mb-1">Nominal sendiri</label>
-      <div class="flex items-center bg-white border-2 border-black rounded-lg shadow-[3px_3px_0px_0px_#000] overflow-hidden">
-        <span class="bg-[#2563eb] text-white font-black text-xs px-3 py-2.5 border-r-2 border-black">Rp</span>
-        <input id="traktir-custom-input" type="number" min="1000" step="500" value="25000" oninput="syncCustomTraktir()" placeholder="contoh 15000" class="w-full px-3 py-2 text-xs sm:text-sm font-bold text-black focus:outline-none" />
+      <label for="traktir-custom-input" class="block text-[11px] font-black uppercase text-[#0f172a] mb-1">Nominal kustom</label>
+      <div class="flex items-center bg-white border-2 border-[#0f172a] shadow-[3px_3px_0px_0px_#0f172a]">
+        <span class="bg-[#1d4ed8] text-white font-black text-xs px-3 py-2.5 border-r-2 border-[#0f172a]">IDR</span>
+        <input id="traktir-custom-input" type="number" min="1000" step="500" value="25000" oninput="syncCustomTraktir()" placeholder="contoh 15000" class="w-full px-3 py-2 text-xs sm:text-sm font-bold text-[#0f172a] focus:outline-none" />
       </div>
     </div>
 
-    <button type="button" onclick="openTraktirQRIS()" class="w-full bg-[#e8b923] hover:bg-[#d93829] hover:text-white text-black font-black text-xs sm:text-sm uppercase tracking-wider py-3 px-4 border-[3px] border-black rounded-xl shadow-[5px_5px_0px_0px_#000] transition">
-      TRAKTIR KOPI LEWAT QRIS (<span id="traktir-preview-amount">Rp25.000</span>)
+    <button type="button" onclick="openTraktirQRIS()" class="w-full bg-[#1d4ed8] hover:bg-[#e11d48] text-white font-black text-xs sm:text-sm uppercase tracking-wider py-3 px-4 border-[3px] border-[#0f172a] shadow-[5px_5px_0px_0px_#0f172a] transition">
+      BUKA QRIS (<span id="traktir-preview-amount">Rp25.000</span>)
     </button>
 
-    <p class="text-[11px] font-medium text-neutral-700 leading-snug">
-      Pembayaran QRIS bersifat sukarela dan tidak dapat dikembalikan. Untuk pemindaian QRIS aktif, sambungkan ke backend/payment gateway QRIS dinamis.
+    <p class="text-[11px] font-medium text-[#475569] leading-snug">
+      Sukarela & non-refundable. Sambungkan ke endpoint payment gateway / QRIS dinamis aktif untuk pemindaian pembayaran asli.
     </p>
   </div>
 
-  <button type="button" onclick="toggleTraktirPanel()" class="flex items-center gap-2.5 bg-[#e8b923] hover:bg-[#d93829] hover:text-white text-black font-black text-xs sm:text-sm uppercase tracking-wider px-4 py-2.5 border-[3px] border-black rounded-xl shadow-[5px_5px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+  <button type="button" onclick="toggleTraktirPanel()" class="flex items-center gap-2.5 bg-[#1d4ed8] hover:bg-[#e11d48] text-white font-black text-xs sm:text-sm uppercase tracking-wider px-4 py-2.5 border-[3px] border-[#0f172a] shadow-[5px_5px_0px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#0f172a] transition">
     <svg viewBox="0 0 120 120" class="w-5 h-5 shrink-0" aria-hidden="true">
-      <circle cx="42" cy="34" r="12" fill="#e8b923" stroke="#000" stroke-width="5" />
-      <polygon points="78,22 65,45 91,45" fill="#000" />
-      <path d="M34 56 H82 V74 C82 88 71 96 58 96 C45 96 34 88 34 74 Z" fill="#d93829" stroke="#000" stroke-width="5" stroke-linejoin="round" />
-      <rect x="28" y="98" width="60" height="8" rx="2" fill="#2563eb" stroke="#000" stroke-width="4" />
+      <rect x="22" y="18" width="76" height="16" fill="#06b6d4" stroke="#0f172a" stroke-width="5" />
+      <rect x="26" y="42" width="62" height="44" fill="#f4f6ff" stroke="#0f172a" stroke-width="5" />
+      <line x1="42" y1="54" x2="72" y2="54" stroke="#0f172a" stroke-width="5" stroke-linecap="square" />
+      <line x1="42" y1="68" x2="64" y2="68" stroke="#e11d48" stroke-width="5" stroke-linecap="square" />
+      <path d="M88 50 H100 C104 50 106 53 106 58 C106 64 102 68 95 68 H88" fill="none" stroke="#06b6d4" stroke-width="6" />
+      <polygon points="20,94 100,94 92,106 28,106" fill="#e11d48" stroke="#0f172a" stroke-width="4" />
     </svg>
     <span>TRAKTIR KOPI</span>
   </button>
 </div>
 
-<div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
-  <div class="bg-[#fbf9f2] border-[3px] border-black rounded-2xl max-w-sm w-full p-6 shadow-[10px_10px_0px_0px_#000] space-y-4">
-    <div class="flex items-center justify-between border-b-2 border-black pb-3">
-      <span class="font-black text-sm uppercase tracking-tight">Scan QRIS Traktir Kopi</span>
-      <button type="button" onclick="closeTraktirQRIS()" class="bg-[#d93829] text-white font-black text-xs px-2.5 py-1 border-2 border-black rounded-md">TUTUP</button>
+<div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4">
+  <div class="bg-[#f4f6ff] border-[3px] border-[#0f172a] rounded-none max-w-sm w-full p-6 shadow-[9px_9px_0px_0px_#06b6d4] space-y-4">
+    <div class="flex items-center justify-between border-b-[3px] border-[#0f172a] pb-3">
+      <span class="font-black text-sm uppercase tracking-tight text-[#0f172a]">QRIS TRAKTIR KOPI</span>
+      <button type="button" onclick="closeTraktirQRIS()" class="bg-[#e11d48] text-white font-black text-xs px-2.5 py-1 border-2 border-[#0f172a]">TUTUP</button>
     </div>
-    <div class="bg-white border-2 border-black rounded-xl p-4 text-center space-y-2">
-      <div class="inline-block bg-[#2563eb] text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded border border-black">QRIS</div>
-      <p id="qris-modal-nominal" class="text-2xl font-black text-black">Rp25.000</p>
-      <div id="qris-pattern" class="w-40 h-40 mx-auto border-2 border-black bg-white p-2 grid grid-cols-7 gap-0.5"></div>
-      <p id="qris-ref-code" class="text-[11px] font-mono font-bold text-neutral-700"></p>
+    <div class="bg-white border-2 border-[#0f172a] p-4 text-center space-y-2">
+      <div class="inline-block bg-[#1d4ed8] text-white text-[10px] font-black uppercase px-2.5 py-0.5 border border-[#0f172a]">QRIS</div>
+      <p id="qris-modal-nominal" class="text-2xl font-black text-[#0f172a]">Rp25.000</p>
+      <div id="qris-pattern" class="w-40 h-40 mx-auto border-2 border-[#0f172a] bg-white p-2 grid grid-cols-7 gap-0.5"></div>
+      <p id="qris-ref-code" class="text-[11px] font-mono font-bold text-[#334155]"></p>
     </div>
-    <p class="text-xs font-medium text-neutral-700 text-center">
+    <p class="text-xs font-medium text-[#334155] text-center">
       Hubungkan ke endpoint QRIS dinamis / payment gateway aktif agar dapat dipindai aplikasi bank atau e-wallet.
     </p>
   </div>
@@ -270,21 +273,20 @@
   let selectedTraktirAmount = 25000;
   function formatIDR(num) { return "Rp" + Number(num || 0).toLocaleString("id-ID"); }
   function toggleTraktirPanel() {
-    const panel = document.getElementById("traktir-panel");
-    panel.classList.toggle("hidden");
+    document.getElementById("traktir-panel").classList.toggle("hidden");
   }
   function selectTraktirAmount(amount, btnEl) {
     selectedTraktirAmount = amount;
     document.getElementById("traktir-custom-input").value = amount;
     document.getElementById("traktir-preview-amount").textContent = formatIDR(amount);
-    document.querySelectorAll(".traktir-preset").forEach(btn => { btn.classList.remove("bg-[#e8b923]"); btn.classList.add("bg-white"); });
-    if (btnEl) { btnEl.classList.remove("bg-white"); btnEl.classList.add("bg-[#e8b923]"); }
+    document.querySelectorAll(".traktir-preset").forEach(btn => { btn.classList.remove("bg-[#06b6d4]"); btn.classList.add("bg-white"); });
+    if (btnEl) { btnEl.classList.remove("bg-white"); btnEl.classList.add("bg-[#06b6d4]"); }
   }
   function syncCustomTraktir() {
     const val = parseInt(document.getElementById("traktir-custom-input").value || "0", 10);
     selectedTraktirAmount = val > 0 ? val : 0;
     document.getElementById("traktir-preview-amount").textContent = formatIDR(selectedTraktirAmount);
-    document.querySelectorAll(".traktir-preset").forEach(btn => { btn.classList.remove("bg-[#e8b923]"); btn.classList.add("bg-white"); });
+    document.querySelectorAll(".traktir-preset").forEach(btn => { btn.classList.remove("bg-[#06b6d4]"); btn.classList.add("bg-white"); });
   }
   function renderQRISMatrix(seed) {
     const grid = document.getElementById("qris-pattern");
@@ -293,7 +295,7 @@
     for (let i = 0; i < 49; i++) {
       state = (state * 9301 + 49297) % 233280;
       const cell = document.createElement("div");
-      cell.className = (state / 233280) > 0.48 ? "bg-black w-full h-full" : "bg-white w-full h-full";
+      cell.className = (state / 233280) > 0.48 ? "bg-[#0f172a] w-full h-full" : "bg-white w-full h-full";
       grid.appendChild(cell);
     }
   }
