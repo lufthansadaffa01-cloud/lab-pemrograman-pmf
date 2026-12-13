@@ -275,3 +275,334 @@
 
 </body>
 </html>
+
+<!-- NEO-BRUTALIST TRAKTIR KOPI QRIS WIDGET -->
+<section id="traktir-kopi" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+  <div class="bg-[#fbf9f2] border-[3px] border-black rounded-2xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_#000]">
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+
+      <!-- Left: Copy & Preset Nominal -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-[#e8b923] border-2 border-black px-3.5 py-1 rounded-md shadow-[3px_3px_0px_0px_#000] text-xs font-extrabold uppercase tracking-wider text-black">
+          <span>• Live</span>
+          <span>Dukungan Pengembangan</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-black text-black tracking-tight">
+          TRAKTIR KOPI <span class="underline decoration-[#d93829] decoration-4 underline-offset-4">QRIS</span>
+        </h2>
+
+        <p class="text-sm sm:text-base font-medium text-neutral-800 leading-relaxed">
+          Semua eksperimen dan riset data dikembangkan secara mandiri. Dukungan traktiran membantu biaya eksperimen, server, dan pengembangan fitur lanjutan.
+        </p>
+
+        <!-- Preset Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" onclick="selectTraktirAmount(10000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp10.000
+          </button>
+          <button type="button" onclick="selectTraktirAmount(25000, this)" class="traktir-preset bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp25.000
+          </button>
+          <button type="button" onclick="selectTraktirAmount(50000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp50.000
+          </button>
+          <button type="button" onclick="selectTraktirAmount(100000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp100.000
+          </button>
+        </div>
+
+        <!-- Custom Amount -->
+        <div>
+          <label for="traktir-custom-input" class="block text-xs font-extrabold uppercase tracking-wide text-black mb-1.5">
+            Atau isi nominal sendiri (Minimal Rp1.000)
+          </label>
+          <div class="flex items-center bg-white border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] overflow-hidden">
+            <span class="bg-[#2563eb] text-white font-black text-sm px-4 py-3 border-r-2 border-black">Rp</span>
+            <input id="traktir-custom-input" type="number" min="1000" step="500" value="25000" oninput="syncCustomTraktir()" placeholder="contoh 15000" class="w-full px-4 py-3 text-sm font-bold text-black focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <button type="button" onclick="openTraktirQRIS()" class="w-full bg-[#e8b923] hover:bg-[#d93829] hover:text-white text-black font-black text-base uppercase tracking-wider py-4 px-6 border-[3px] border-black rounded-xl shadow-[6px_6px_0px_0px_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[3px_3px_0px_0px_#000] transition">
+          TRAKTIR KOPI LEWAT QRIS
+        </button>
+
+        <p class="text-xs font-medium text-neutral-700">
+          Minimal Rp1.000. Mendukung pemindaian aplikasi pembayaran QRIS aktif; traktiran bersifat sukarela dan tidak dapat dikembalikan.
+        </p>
+      </div>
+
+      <!-- Right: Neo-Brutalist Coffee Emblem Card -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center bg-white border-[3px] border-black rounded-2xl p-6 shadow-[6px_6px_0px_0px_#000]">
+        <div class="w-44 h-44 rounded-full bg-[#f4ebd0] border-[3px] border-black shadow-[6px_6px_0px_0px_#000] flex items-center justify-center relative">
+          <svg viewBox="0 0 120 120" class="w-32 h-32" aria-hidden="true">
+            <circle cx="42" cy="34" r="11" fill="#e8b923" stroke="#000" stroke-width="4" />
+            <polygon points="78,22 65,45 91,45" fill="#000" />
+            <path d="M34 56 H82 V74 C82 88 71 96 58 96 C45 96 34 88 34 74 Z" fill="#d93829" stroke="#000" stroke-width="4" stroke-linejoin="round" />
+            <path d="M82 61 H92 C98 61 101 65 101 70 C101 76 97 80 90 80 H82" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+            <rect x="28" y="98" width="60" height="8" rx="2" fill="#2563eb" stroke="#000" stroke-width="3.5" />
+          </svg>
+        </div>
+        <div class="mt-5 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-[#2563eb]">Nominal Terpilih</p>
+          <p id="traktir-preview-amount" class="text-2xl font-black text-black mt-0.5">Rp25.000</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QRIS Modal -->
+<div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+  <div class="bg-[#fbf9f2] border-[3px] border-black rounded-2xl max-w-sm w-full p-6 shadow-[10px_10px_0px_0px_#000] space-y-4">
+    <div class="flex items-center justify-between border-b-2 border-black pb-3">
+      <span class="font-black text-base uppercase tracking-tight">Scan QRIS Traktir Kopi</span>
+      <button type="button" onclick="closeTraktirQRIS()" class="bg-[#d93829] text-white font-black text-xs px-2.5 py-1 border-2 border-black rounded-md">TUTUP</button>
+    </div>
+
+    <div class="bg-white border-2 border-black rounded-xl p-4 text-center space-y-2">
+      <div class="inline-block bg-[#2563eb] text-white text-[11px] font-black uppercase px-2.5 py-0.5 rounded border border-black">QRIS Standar Nasional</div>
+      <p id="qris-modal-nominal" class="text-2xl font-black text-black">Rp25.000</p>
+      <div id="qris-pattern" class="w-40 h-40 mx-auto border-2 border-black bg-white p-2 grid grid-cols-7 gap-0.5"></div>
+      <p id="qris-ref-code" class="text-[11px] font-mono font-bold text-neutral-700"></p>
+    </div>
+
+    <p class="text-xs font-medium text-neutral-700 text-center">
+      Untuk pembayaran QRIS nyata yang bisa dipindai aplikasi bank/e-wallet, hubungkan tombol ini ke *endpoint* payment gateway / QRIS dinamis aktif milikmu.
+    </p>
+  </div>
+</div>
+
+<script>
+  let selectedTraktirAmount = 25000;
+
+  function formatIDR(num) {
+    return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+  }
+
+  function selectTraktirAmount(amount, btnEl) {
+    selectedTraktirAmount = amount;
+    document.getElementById('traktir-custom-input').value = amount;
+    document.getElementById('traktir-preview-amount').textContent = formatIDR(amount);
+
+    document.querySelectorAll('.traktir-preset').forEach(btn => {
+      btn.classList.remove('bg-[#e8b923]');
+      btn.classList.add('bg-white');
+    });
+    if (btnEl) {
+      btnEl.classList.remove('bg-white');
+      btnEl.classList.add('bg-[#e8b923]');
+    }
+  }
+
+  function syncCustomTraktir() {
+    const val = parseInt(document.getElementById('traktir-custom-input').value || '0', 10);
+    selectedTraktirAmount = val > 0 ? val : 0;
+    document.getElementById('traktir-preview-amount').textContent = formatIDR(selectedTraktirAmount);
+    document.querySelectorAll('.traktir-preset').forEach(btn => {
+      btn.classList.remove('bg-[#e8b923]');
+      btn.classList.add('bg-white');
+    });
+  }
+
+  function renderQRISMatrix(seed) {
+    const grid = document.getElementById('qris-pattern');
+    grid.innerHTML = '';
+    let state = seed || 25000;
+    for (let i = 0; i < 49; i++) {
+      state = (state * 9301 + 49297) % 233280;
+      const isDark = (state / 233280) > 0.48;
+      const cell = document.createElement('div');
+      cell.className = isDark ? 'bg-black w-full h-full' : 'bg-white w-full h-full';
+      grid.appendChild(cell);
+    }
+  }
+
+  function openTraktirQRIS() {
+    const amount = parseInt(document.getElementById('traktir-custom-input').value || selectedTraktirAmount || '0', 10);
+    if (!amount || amount < 1000) {
+      alert('Masukkan nominal traktiran minimal Rp1.000.');
+      return;
+    }
+    document.getElementById('qris-modal-nominal').textContent = formatIDR(amount);
+    document.getElementById('qris-ref-code').textContent = 'REF-' + amount + '-' + Date.now().toString().slice(-5);
+    renderQRISMatrix(amount);
+    const modal = document.getElementById('qris-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeTraktirQRIS() {
+    const modal = document.getElementById('qris-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+</script>
+EOFcat << 'EOF' >> /Users/lufthansadaffa/lab-pemrograman-pmf/proyek-sains-data-p8.html
+
+<!-- NEO-BRUTALIST TRAKTIR KOPI QRIS WIDGET -->
+<section id="traktir-kopi" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+  <div class="bg-[#fbf9f2] border-[3px] border-black rounded-2xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_#000]">
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+
+      <!-- Left: Copy & Preset Nominal -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-[#e8b923] border-2 border-black px-3.5 py-1 rounded-md shadow-[3px_3px_0px_0px_#000] text-xs font-extrabold uppercase tracking-wider text-black">
+          <span>• Live</span>
+          <span>Dukungan Pengembangan</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-black text-black tracking-tight">
+          TRAKTIR KOPI <span class="underline decoration-[#d93829] decoration-4 underline-offset-4">QRIS</span>
+        </h2>
+
+        <p class="text-sm sm:text-base font-medium text-neutral-800 leading-relaxed">
+          Semua eksperimen dan riset data dikembangkan secara mandiri. Dukungan traktiran membantu biaya eksperimen, server, dan pengembangan fitur lanjutan.
+        </p>
+
+        <!-- Preset Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" onclick="selectTraktirAmount(10000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp10.000
+          </button>
+          <button type="button" onclick="selectTraktirAmount(25000, this)" class="traktir-preset bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp25.000
+          </button>
+          <button type="button" onclick="selectTraktirAmount(50000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp50.000
+          </button>
+          <button type="button" onclick="selectTraktirAmount(100000, this)" class="traktir-preset bg-white hover:bg-[#e8b923] text-black font-extrabold text-sm py-3 px-3 border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition">
+            Rp100.000
+          </button>
+        </div>
+
+        <!-- Custom Amount -->
+        <div>
+          <label for="traktir-custom-input" class="block text-xs font-extrabold uppercase tracking-wide text-black mb-1.5">
+            Atau isi nominal sendiri (Minimal Rp1.000)
+          </label>
+          <div class="flex items-center bg-white border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_#000] overflow-hidden">
+            <span class="bg-[#2563eb] text-white font-black text-sm px-4 py-3 border-r-2 border-black">Rp</span>
+            <input id="traktir-custom-input" type="number" min="1000" step="500" value="25000" oninput="syncCustomTraktir()" placeholder="contoh 15000" class="w-full px-4 py-3 text-sm font-bold text-black focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <button type="button" onclick="openTraktirQRIS()" class="w-full bg-[#e8b923] hover:bg-[#d93829] hover:text-white text-black font-black text-base uppercase tracking-wider py-4 px-6 border-[3px] border-black rounded-xl shadow-[6px_6px_0px_0px_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[3px_3px_0px_0px_#000] transition">
+          TRAKTIR KOPI LEWAT QRIS
+        </button>
+
+        <p class="text-xs font-medium text-neutral-700">
+          Minimal Rp1.000. Mendukung pemindaian aplikasi pembayaran QRIS aktif; traktiran bersifat sukarela dan tidak dapat dikembalikan.
+        </p>
+      </div>
+
+      <!-- Right: Neo-Brutalist Coffee Emblem Card -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center bg-white border-[3px] border-black rounded-2xl p-6 shadow-[6px_6px_0px_0px_#000]">
+        <div class="w-44 h-44 rounded-full bg-[#f4ebd0] border-[3px] border-black shadow-[6px_6px_0px_0px_#000] flex items-center justify-center relative">
+          <svg viewBox="0 0 120 120" class="w-32 h-32" aria-hidden="true">
+            <circle cx="42" cy="34" r="11" fill="#e8b923" stroke="#000" stroke-width="4" />
+            <polygon points="78,22 65,45 91,45" fill="#000" />
+            <path d="M34 56 H82 V74 C82 88 71 96 58 96 C45 96 34 88 34 74 Z" fill="#d93829" stroke="#000" stroke-width="4" stroke-linejoin="round" />
+            <path d="M82 61 H92 C98 61 101 65 101 70 C101 76 97 80 90 80 H82" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+            <rect x="28" y="98" width="60" height="8" rx="2" fill="#2563eb" stroke="#000" stroke-width="3.5" />
+          </svg>
+        </div>
+        <div class="mt-5 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-[#2563eb]">Nominal Terpilih</p>
+          <p id="traktir-preview-amount" class="text-2xl font-black text-black mt-0.5">Rp25.000</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QRIS Modal -->
+<div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+  <div class="bg-[#fbf9f2] border-[3px] border-black rounded-2xl max-w-sm w-full p-6 shadow-[10px_10px_0px_0px_#000] space-y-4">
+    <div class="flex items-center justify-between border-b-2 border-black pb-3">
+      <span class="font-black text-base uppercase tracking-tight">Scan QRIS Traktir Kopi</span>
+      <button type="button" onclick="closeTraktirQRIS()" class="bg-[#d93829] text-white font-black text-xs px-2.5 py-1 border-2 border-black rounded-md">TUTUP</button>
+    </div>
+
+    <div class="bg-white border-2 border-black rounded-xl p-4 text-center space-y-2">
+      <div class="inline-block bg-[#2563eb] text-white text-[11px] font-black uppercase px-2.5 py-0.5 rounded border border-black">QRIS Standar Nasional</div>
+      <p id="qris-modal-nominal" class="text-2xl font-black text-black">Rp25.000</p>
+      <div id="qris-pattern" class="w-40 h-40 mx-auto border-2 border-black bg-white p-2 grid grid-cols-7 gap-0.5"></div>
+      <p id="qris-ref-code" class="text-[11px] font-mono font-bold text-neutral-700"></p>
+    </div>
+
+    <p class="text-xs font-medium text-neutral-700 text-center">
+      Untuk pembayaran QRIS nyata yang bisa dipindai aplikasi bank/e-wallet, hubungkan tombol ini ke *endpoint* payment gateway / QRIS dinamis aktif milikmu.
+    </p>
+  </div>
+</div>
+
+<script>
+  let selectedTraktirAmount = 25000;
+
+  function formatIDR(num) {
+    return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+  }
+
+  function selectTraktirAmount(amount, btnEl) {
+    selectedTraktirAmount = amount;
+    document.getElementById('traktir-custom-input').value = amount;
+    document.getElementById('traktir-preview-amount').textContent = formatIDR(amount);
+
+    document.querySelectorAll('.traktir-preset').forEach(btn => {
+      btn.classList.remove('bg-[#e8b923]');
+      btn.classList.add('bg-white');
+    });
+    if (btnEl) {
+      btnEl.classList.remove('bg-white');
+      btnEl.classList.add('bg-[#e8b923]');
+    }
+  }
+
+  function syncCustomTraktir() {
+    const val = parseInt(document.getElementById('traktir-custom-input').value || '0', 10);
+    selectedTraktirAmount = val > 0 ? val : 0;
+    document.getElementById('traktir-preview-amount').textContent = formatIDR(selectedTraktirAmount);
+    document.querySelectorAll('.traktir-preset').forEach(btn => {
+      btn.classList.remove('bg-[#e8b923]');
+      btn.classList.add('bg-white');
+    });
+  }
+
+  function renderQRISMatrix(seed) {
+    const grid = document.getElementById('qris-pattern');
+    grid.innerHTML = '';
+    let state = seed || 25000;
+    for (let i = 0; i < 49; i++) {
+      state = (state * 9301 + 49297) % 233280;
+      const isDark = (state / 233280) > 0.48;
+      const cell = document.createElement('div');
+      cell.className = isDark ? 'bg-black w-full h-full' : 'bg-white w-full h-full';
+      grid.appendChild(cell);
+    }
+  }
+
+  function openTraktirQRIS() {
+    const amount = parseInt(document.getElementById('traktir-custom-input').value || selectedTraktirAmount || '0', 10);
+    if (!amount || amount < 1000) {
+      alert('Masukkan nominal traktiran minimal Rp1.000.');
+      return;
+    }
+    document.getElementById('qris-modal-nominal').textContent = formatIDR(amount);
+    document.getElementById('qris-ref-code').textContent = 'REF-' + amount + '-' + Date.now().toString().slice(-5);
+    renderQRISMatrix(amount);
+    const modal = document.getElementById('qris-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeTraktirQRIS() {
+    const modal = document.getElementById('qris-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+</script>
